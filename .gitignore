@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# AIF-Remembrane specific
+data/chroma/          # ChromaDB persistent storage (local, not committed)
+.env                  # Real env file (keep .env.example committed)
+
