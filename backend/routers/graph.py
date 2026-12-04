@@ -7,9 +7,9 @@ import structlog
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 
-from remembrane.api.dependencies import get_graph_store, get_memory_manager, verify_api_key
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.memory.manager import MemoryManager
+from backend.dependencies import get_graph_store, get_memory_manager, verify_api_key
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.memory.manager import MemoryManager
 
 logger = structlog.get_logger(__name__)
 

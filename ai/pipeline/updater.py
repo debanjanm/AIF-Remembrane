@@ -9,10 +9,10 @@ import structlog
 from datetime import datetime
 from typing import Any
 
-from remembrane.clients.chroma_client import ChromaMemoryStore
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.models.memory import (
+from ai.clients.chroma_client import ChromaMemoryStore
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.clients.openrouter import OpenRouterClient
+from ai.models.memory import (
     ExtractedFact,
     Memory,
     MemoryOperation,

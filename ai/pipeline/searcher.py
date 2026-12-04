@@ -11,10 +11,10 @@ from __future__ import annotations
 import structlog
 from typing import Optional
 
-from remembrane.clients.chroma_client import ChromaMemoryStore
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.models.memory import Memory, MemoryScope, ScoredMemory
+from ai.clients.chroma_client import ChromaMemoryStore
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.clients.openrouter import OpenRouterClient
+from ai.models.memory import Memory, MemoryScope, ScoredMemory
 
 logger = structlog.get_logger(__name__)
 

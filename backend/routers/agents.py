@@ -10,11 +10,11 @@ from pydantic import BaseModel, Field
 import json
 import structlog
 
-from remembrane.agents.base import ConversationalAgent
-from remembrane.api.dependencies import get_llm, get_memory_manager, verify_api_key
-from remembrane.clients.openrouter import OpenRouterClient, OpenRouterError
-from remembrane.memory.manager import MemoryManager
-from remembrane.models.message import Message, Role
+from ai.agents.base import ConversationalAgent
+from backend.dependencies import get_llm, get_memory_manager, verify_api_key
+from ai.clients.openrouter import OpenRouterClient, OpenRouterError
+from ai.memory.manager import MemoryManager
+from ai.models.message import Message, Role
 
 logger = structlog.get_logger(__name__)
 
@@ -141,7 +141,7 @@ async def get_agent_context(
     manager: MemoryManager = Depends(get_memory_manager),
 ) -> ContextResponse:
     """Get the memory context that would be injected for a given query."""
-    from remembrane.models.memory import MemoryScope
+    from ai.models.memory import MemoryScope
     scope = MemoryScope(
         user_id=req.user_id,
         agent_id=agent_id,

@@ -85,8 +85,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ### 1 — Clone & enter the project
 
 ```bash
-git clone https://github.com/your-org/AIF-Remembrane.git
-cd AIF-Remembrane
+git clone https://github.com/debanjanm/Agentic-Memory.git
+cd Agentic-Memory
 ```
 
 ### 2 — Copy and fill in the environment file
@@ -128,7 +128,7 @@ This creates a `.venv` and installs everything from `pyproject.toml` in one step
 ### 4 — Run the backend
 
 ```bash
-uv run uvicorn remembrane.api.app:create_app --factory \
+uv run uvicorn backend.app:create_app --factory \
     --host 0.0.0.0 --port 8000 --reload
 ```
 
@@ -161,7 +161,7 @@ Create a simple shell script `run.sh`:
 set -e
 
 echo "Starting backend…"
-uv run uvicorn remembrane.api.app:create_app --factory \
+uv run uvicorn backend.app:create_app --factory \
     --host 0.0.0.0 --port 8000 &
 BACKEND_PID=$!
 
@@ -214,51 +214,34 @@ Full interactive docs at [http://localhost:8000/docs](http://localhost:8000/docs
 ## Project Structure
 
 ```
-AIF-Remembrane/
-├── src/remembrane/
-│   ├── agents/
-│   │   └── base.py              # BaseMemoryAgent + ConversationalAgent
-│   ├── api/
-│   │   ├── app.py               # FastAPI factory + lifespan
-│   │   ├── dependencies.py      # DI singletons
-│   │   ├── middleware.py        # CORS, logging
-│   │   └── routers/
-│   │       ├── agents.py        # /v1/agents — chat + context
-│   │       ├── memories.py      # /v1/memories — CRUD
-│   │       ├── graph.py         # /v1/graph + /v1/users
-│   │       └── health.py        # /health + /ready
+Agentic-Memory/
+├── ai/                          # memory engine (importable package `ai`)
+│   ├── agents/base.py           # BaseMemoryAgent + ConversationalAgent
 │   ├── clients/
 │   │   ├── chroma_client.py     # ChromaDB wrapper (vector store)
 │   │   ├── neo4j_client.py      # Neo4j AuraDB wrapper (graph store)
 │   │   └── openrouter.py        # OpenRouter HTTP client (LLM + embed)
-│   ├── config/
-│   │   └── settings.py          # Pydantic-settings from .env
-│   ├── memory/
-│   │   └── manager.py           # MemoryManager — orchestrates the pipeline
-│   ├── models/
-│   │   ├── memory.py            # Memory, MemoryScope, ScoredMemory
-│   │   ├── message.py           # Message, Role
-│   │   └── graph.py             # GraphNode, GraphRelationship
-│   └── pipeline/
-│       ├── extractor.py         # Step 1 — LLM fact extraction
-│       ├── searcher.py          # Step 2 — Hybrid vector + graph search
-│       ├── updater.py           # Step 3 — ADD/UPDATE/DELETE/SKIP decisions
-│       └── synthesizer.py       # Formats memories for LLM injection
-│
-├── frontend/
-│   ├── app.py                   # Chat page (main entry point)
-│   ├── api.py                   # Thin REST client for all pages
-│   ├── theme.py                 # Light palette + inject_css() + helpers
-│   ├── sidebar.py               # Shared sidebar (logo, status, user picker)
-│   ├── graph_utils.py           # streamlit-agraph node/edge builder
-│   └── pages/
-│       ├── 1_Memories.py        # Memory browser
-│       ├── 2_Settings.py        # Settings + Danger Zone
-│       └── 3_Knowledge_Graph.py # Neo4j graph visualisation
-│
+│   ├── config/settings.py       # Pydantic-settings from .env
+│   ├── memory/manager.py        # MemoryManager — orchestrates the pipeline
+│   ├── models/                  # Memory, Message, GraphNode, ...
+│   ├── pipeline/
+│   │   ├── extractor.py         # Step 1 — LLM fact extraction
+│   │   ├── searcher.py          # Step 2 — Hybrid vector + graph search
+│   │   ├── updater.py           # Step 3 — ADD/UPDATE/DELETE/SKIP decisions
+│   │   └── synthesizer.py       # Formats memories for LLM injection
+│   └── utils/
+├── backend/                     # FastAPI service (package `backend`)
+│   ├── app.py                   # FastAPI factory + lifespan
+│   ├── dependencies.py          # DI singletons
+│   ├── middleware.py            # CORS, logging
+│   └── routers/                 # agents, memories, graph, health
+├── frontend/                    # Streamlit UI: app.py, api.py, theme.py, pages/
+├── scripts/                     # setup_db.py, seed_data.py, debug helpers
+├── tests/                       # unit/, integration/, e2e/
+├── evals/                       # extraction.py + data/extraction.jsonl (needs OPENROUTER_API_KEY)
+├── docs/PLANNER.md              # Phase-by-phase feature roadmap
 ├── .env.example                 # Template — copy to .env and fill in
-├── pyproject.toml               # Dependencies + tooling config
-└── PLANNER.md                   # Phase-by-phase feature roadmap
+└── pyproject.toml               # Dependencies + tooling config
 ```
 
 ---

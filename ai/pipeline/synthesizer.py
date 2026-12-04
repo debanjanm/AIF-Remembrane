@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from remembrane.models.memory import ScoredMemory
+from ai.models.memory import ScoredMemory
 
 
 _CONTEXT_HEADER = "## Relevant memories about this user\n"

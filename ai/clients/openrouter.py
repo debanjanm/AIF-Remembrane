@@ -14,7 +14,7 @@ from typing import Any, AsyncIterator, Optional
 
 import httpx
 
-from remembrane.config.settings import Settings
+from ai.config.settings import Settings
 
 logger = structlog.get_logger(__name__)
 

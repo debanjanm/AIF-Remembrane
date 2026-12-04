@@ -16,10 +16,10 @@ import uuid
 from abc import ABC, abstractmethod
 from typing import AsyncIterator, Optional
 
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.memory.manager import MemoryManager
-from remembrane.models.memory import MemoryScope
-from remembrane.models.message import Message, Role
+from ai.clients.openrouter import OpenRouterClient
+from ai.memory.manager import MemoryManager
+from ai.models.memory import MemoryScope
+from ai.models.message import Message, Role
 
 logger = structlog.get_logger(__name__)
 

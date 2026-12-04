@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from remembrane.models.memory import (
+from ai.models.memory import (
     ExtractedFact,
     Memory,
     MemoryMetadata,
@@ -13,7 +13,7 @@ from remembrane.models.memory import (
     OperationType,
     ScoredMemory,
 )
-from remembrane.pipeline.updater import MemoryUpdater
+from ai.pipeline.updater import MemoryUpdater
 
 
 def make_scored_memory(id: str, content: str) -> ScoredMemory:
@@ -84,7 +84,7 @@ async def test_apply_operations_add():
     scope = MemoryScope(user_id="u1")
     fact = ExtractedFact("User loves Python", ["Python"], 1.0, MemoryType.USER)
 
-    from remembrane.models.memory import MemoryOperation
+    from ai.models.memory import MemoryOperation
     ops = [MemoryOperation(action=OperationType.ADD, fact=fact)]
 
     result = await updater.apply_operations(ops, scope)

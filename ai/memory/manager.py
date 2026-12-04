@@ -8,16 +8,16 @@ from __future__ import annotations
 import structlog
 from typing import Optional
 
-from remembrane.clients.chroma_client import ChromaMemoryStore
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.models.graph import EntityType, GraphNode, GraphRelationship
-from remembrane.models.memory import Memory, MemoryScope, MemoryUpdateResult, ScoredMemory
-from remembrane.models.message import Message
-from remembrane.pipeline.extractor import MemoryExtractor
-from remembrane.pipeline.searcher import HybridSearcher
-from remembrane.pipeline.synthesizer import MemorySynthesizer
-from remembrane.pipeline.updater import MemoryUpdater
+from ai.clients.chroma_client import ChromaMemoryStore
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.clients.openrouter import OpenRouterClient
+from ai.models.graph import EntityType, GraphNode, GraphRelationship
+from ai.models.memory import Memory, MemoryScope, MemoryUpdateResult, ScoredMemory
+from ai.models.message import Message
+from ai.pipeline.extractor import MemoryExtractor
+from ai.pipeline.searcher import HybridSearcher
+from ai.pipeline.synthesizer import MemorySynthesizer
+from ai.pipeline.updater import MemoryUpdater
 
 logger = structlog.get_logger(__name__)
 
@@ -172,7 +172,7 @@ class MemoryManager:
 
     async def _embed_operations(self, operations: list, scope: MemoryScope) -> None:
         """Pre-embed fact contents for ADD/UPDATE operations."""
-        from remembrane.models.memory import OperationType
+        from ai.models.memory import OperationType
 
         contents = []
         op_indices = []

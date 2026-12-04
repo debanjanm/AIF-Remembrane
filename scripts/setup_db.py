@@ -15,9 +15,9 @@ import sys
 # Ensure src/ is on the path when running as a script
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from remembrane.clients.chroma_client import ChromaMemoryStore
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.config.settings import Settings
+from ai.clients.chroma_client import ChromaMemoryStore
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.config.settings import Settings
 
 
 async def main() -> None:
@@ -55,7 +55,7 @@ async def main() -> None:
     print("\n✓ Setup complete! You can now start the server with:")
     print("    make dev")
     print("  or:")
-    print("    uv run uvicorn remembrane.api.app:create_app --factory --reload")
+    print("    uv run uvicorn backend.app:create_app --factory --reload")
 
 
 if __name__ == "__main__":

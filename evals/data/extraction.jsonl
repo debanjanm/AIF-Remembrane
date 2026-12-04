@@ -1,0 +1,12 @@
+{"id":"bio-1","conversation":["User: I'm a data engineer at a logistics firm in Pune. I mostly write Spark jobs in Scala.","Assistant: Nice, how big are the clusters?","User: Around 40 nodes on AWS."],"expect":[["data engineer"],["pune"],["spark","scala"],["aws"]],"forbid":["java"]}
+{"id":"pref-1","conversation":["User: Please keep answers short, I read on my phone.","Assistant: Sure.","User: And I prefer dark mode examples with bash, not PowerShell."],"expect":[["short"],["bash"]],"forbid":["powershell is preferred"]}
+{"id":"correction-1","conversation":["User: My name is Ravi Kumar.","Assistant: Hi Ravi!","User: Sorry, typo. It's Ravi Kumaar with two a's."],"expect":[["kumaar"]],"forbid":[]}
+{"id":"correction-2","conversation":["User: I live in Delhi.","Assistant: Great city.","User: Actually I moved to Bengaluru last month."],"expect":[["bengaluru"]],"forbid":[]}
+{"id":"goal-1","conversation":["User: I'm preparing for the AWS Solutions Architect exam in March.","Assistant: Good luck. Want a study plan?","User: Yes, I can do about an hour a day."],"expect":[["aws","solutions architect"],["march"],["hour"]],"forbid":[]}
+{"id":"rel-1","conversation":["User: My manager Priya wants a demo on Friday.","Assistant: What should it cover?","User: The new ingestion pipeline. My teammate Arjun built the connectors."],"expect":[["priya"],["arjun"],["pipeline"]],"forbid":[]}
+{"id":"smalltalk-1","conversation":["User: Hi!","Assistant: Hello, how can I help?","User: Thanks, bye."],"expect":[],"forbid":["user"],"expect_empty":true}
+{"id":"oneoff-1","conversation":["User: Convert 45 miles to kilometres.","Assistant: 72.4 km.","User: Thanks."],"expect":[],"forbid":["45 miles","72"],"expect_empty":true}
+{"id":"skills-1","conversation":["User: I've been using Rust for two years but I'm new to Go.","Assistant: What are you building?","User: A small CLI for log parsing."],"expect":[["rust"],["go"],["log"]],"forbid":[]}
+{"id":"health-1","conversation":["User: I'm vegetarian and allergic to peanuts, so keep that in mind for recipes.","Assistant: Noted."],"expect":[["vegetarian"],["peanut"]],"forbid":[]}
+{"id":"hobby-1","conversation":["User: Weekends I go bouldering, and I'm learning the ukulele.","Assistant: Fun!"],"expect":[["bouldering"],["ukulele"]],"forbid":[]}
+{"id":"negation-1","conversation":["User: I don't use Docker anymore, we moved everything to Podman.","Assistant: Understood."],"expect":[["podman"]],"forbid":["user uses docker"]}

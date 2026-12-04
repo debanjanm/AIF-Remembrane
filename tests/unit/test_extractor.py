@@ -4,9 +4,9 @@ from __future__ import annotations
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 
-from remembrane.models.memory import ExtractedFact, MemoryScope, MemoryType
-from remembrane.models.message import Message, Role
-from remembrane.pipeline.extractor import MemoryExtractor
+from ai.models.memory import ExtractedFact, MemoryScope, MemoryType
+from ai.models.message import Message, Role
+from ai.pipeline.extractor import MemoryExtractor
 
 
 @pytest.fixture

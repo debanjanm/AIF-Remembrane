@@ -9,15 +9,15 @@ from typing import Annotated, Optional
 
 from fastapi import Depends, HTTPException, Header, status
 
-from remembrane.config.settings import Settings, get_settings
-from remembrane.clients.chroma_client import ChromaMemoryStore
-from remembrane.clients.neo4j_client import Neo4jGraphStore
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.memory.manager import MemoryManager
-from remembrane.pipeline.extractor import MemoryExtractor
-from remembrane.pipeline.searcher import HybridSearcher
-from remembrane.pipeline.synthesizer import MemorySynthesizer
-from remembrane.pipeline.updater import MemoryUpdater
+from ai.config.settings import Settings, get_settings
+from ai.clients.chroma_client import ChromaMemoryStore
+from ai.clients.neo4j_client import Neo4jGraphStore
+from ai.clients.openrouter import OpenRouterClient
+from ai.memory.manager import MemoryManager
+from ai.pipeline.extractor import MemoryExtractor
+from ai.pipeline.searcher import HybridSearcher
+from ai.pipeline.synthesizer import MemorySynthesizer
+from ai.pipeline.updater import MemoryUpdater
 
 # ── Module-level singletons set by app lifespan ────────────────────────────────
 _settings: Optional[Settings] = None
