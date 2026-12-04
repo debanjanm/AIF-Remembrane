@@ -4,8 +4,8 @@ from __future__ import annotations
 import pytest
 from datetime import datetime
 
-from remembrane.models.memory import Memory, MemoryMetadata, MemoryScope, MemoryType, ScoredMemory
-from remembrane.pipeline.synthesizer import MemorySynthesizer
+from ai.models.memory import Memory, MemoryMetadata, MemoryScope, MemoryType, ScoredMemory
+from ai.pipeline.synthesizer import MemorySynthesizer
 
 
 def make_scored(id: str, content: str, score: float) -> ScoredMemory:

@@ -7,7 +7,7 @@ from __future__ import annotations
 import os, sys, pathlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from remembrane.config.settings import Settings, _ENV_FILE
+from ai.config.settings import Settings, _ENV_FILE
 
 print("── Environment file ───────────────────────────────")
 print(f"  Expected path : {_ENV_FILE}")

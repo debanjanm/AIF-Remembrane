@@ -23,7 +23,7 @@ async def health() -> HealthResponse:
 
 @router.get("/ready", response_model=ReadyResponse)
 async def ready() -> ReadyResponse:
-    from remembrane.api.dependencies import _vector_store, _graph_store, _llm
+    from backend.dependencies import _vector_store, _graph_store, _llm
 
     chroma_ok = False
     neo4j_ok = False

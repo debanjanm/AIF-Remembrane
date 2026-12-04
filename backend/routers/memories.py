@@ -6,10 +6,10 @@ from typing import Annotated, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
-from remembrane.api.dependencies import get_memory_manager, verify_api_key
-from remembrane.memory.manager import MemoryManager
-from remembrane.models.memory import MemoryScope
-from remembrane.models.message import Message, Role
+from backend.dependencies import get_memory_manager, verify_api_key
+from ai.memory.manager import MemoryManager
+from ai.models.memory import MemoryScope
+from ai.models.message import Message, Role
 
 router = APIRouter(prefix="/v1/memories", tags=["memories"])
 
@@ -65,7 +65,7 @@ class ScoredMemoryOut(MemoryOut):
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
 def _memory_to_out(memory: object) -> MemoryOut:
-    from remembrane.models.memory import Memory
+    from ai.models.memory import Memory
     m: Memory = memory  # type: ignore[assignment]
     return MemoryOut(
         id=m.id,

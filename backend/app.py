@@ -12,10 +12,10 @@ from typing import AsyncIterator
 import structlog
 from fastapi import FastAPI
 
-from remembrane.api.dependencies import build_memory_manager, set_dependencies
-from remembrane.api.middleware import add_middleware
-from remembrane.api.routers import agents, graph as graph_router, health, memories
-from remembrane.config.settings import Settings, get_settings
+from backend.dependencies import build_memory_manager, set_dependencies
+from backend.middleware import add_middleware
+from backend.routers import agents, graph as graph_router, health, memories
+from ai.config.settings import Settings, get_settings
 
 logger = structlog.get_logger(__name__)
 

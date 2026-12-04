@@ -21,8 +21,8 @@ from typing import Any, Optional
 
 from neo4j import AsyncGraphDatabase, AsyncDriver
 
-from remembrane.config.settings import Settings
-from remembrane.models.graph import EntityType, GraphNode, GraphRelationship
+from ai.config.settings import Settings
+from ai.models.graph import EntityType, GraphNode, GraphRelationship
 
 logger = structlog.get_logger(__name__)
 

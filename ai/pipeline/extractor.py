@@ -9,9 +9,9 @@ from typing import Any
 
 import structlog
 
-from remembrane.clients.openrouter import OpenRouterClient
-from remembrane.models.memory import ExtractedFact, MemoryScope, MemoryType
-from remembrane.models.message import Message
+from ai.clients.openrouter import OpenRouterClient
+from ai.models.memory import ExtractedFact, MemoryScope, MemoryType
+from ai.models.message import Message
 
 logger = structlog.get_logger(__name__)
 

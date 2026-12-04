@@ -13,8 +13,8 @@ from chromadb import Collection
 from chromadb.api.types import Documents, Embeddings, Where
 from chromadb.utils.embedding_functions import EmbeddingFunction
 
-from remembrane.config.settings import Settings
-from remembrane.models.memory import Memory, MemoryMetadata, MemoryScope, MemoryType, ScoredMemory
+from ai.config.settings import Settings
+from ai.models.memory import Memory, MemoryMetadata, MemoryScope, MemoryType, ScoredMemory
 
 logger = structlog.get_logger(__name__)
 

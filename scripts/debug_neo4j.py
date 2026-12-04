@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from remembrane.config.settings import Settings
+from ai.config.settings import Settings
 
 
 async def main() -> None:

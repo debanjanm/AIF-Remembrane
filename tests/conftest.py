@@ -4,8 +4,8 @@ from __future__ import annotations
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from remembrane.config.settings import Settings
-from remembrane.models.memory import MemoryScope
+from ai.config.settings import Settings
+from ai.models.memory import MemoryScope
 
 
 @pytest.fixture

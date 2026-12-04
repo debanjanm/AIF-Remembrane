@@ -20,7 +20,7 @@
 > Populate the user selectbox from live Neo4j data.
 
 - [x] `GET /v1/users` — runs `MATCH (u:User) RETURN u.user_id` from Neo4j (one Cypher query)
-- [x] Wire `get_graph_store()` dependency into `src/remembrane/api/dependencies.py` and register router in `app.py`
+- [x] Wire `get_graph_store()` dependency into `backend/dependencies.py` and register router in `app.py`
 - [x] `api.list_users()` in `frontend/api.py`
 - [x] Replace all `st.text_input("User ID")` across pages with selectbox (known users + "enter manually" fallback)
 

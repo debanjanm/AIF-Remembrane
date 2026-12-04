@@ -13,10 +13,10 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from remembrane.api.dependencies import build_memory_manager
-from remembrane.config.settings import Settings
-from remembrane.models.memory import MemoryScope
-from remembrane.models.message import Message, Role
+from backend.dependencies import build_memory_manager
+from ai.config.settings import Settings
+from ai.models.memory import MemoryScope
+from ai.models.message import Message, Role
 
 
 DEMO_CONVERSATION = [

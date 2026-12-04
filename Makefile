@@ -7,22 +7,22 @@ setup:
 	uv run python scripts/setup_db.py
 
 test:
-	uv run pytest tests/unit tests/integration -v --cov=remembrane --cov-report=term-missing
+	uv run pytest tests/unit tests/integration -v --cov=ai --cov=backend --cov-report=term-missing
 
 test-e2e:
 	uv run pytest tests/e2e -v -m e2e
 
 lint:
-	uv run ruff check src tests
+	uv run ruff check ai backend tests
 
 typecheck:
-	uv run mypy src
+	uv run mypy ai backend
 
 format:
-	uv run ruff format src tests
+	uv run ruff format ai backend tests
 
 dev:
-	uv run uvicorn remembrane.api.app:create_app --factory --reload --host 0.0.0.0 --port 8000
+	uv run uvicorn backend.app:create_app --factory --reload --host 0.0.0.0 --port 8000
 
 ui:
 	uv run streamlit run frontend/app.py --server.port 8501
