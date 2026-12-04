@@ -238,6 +238,7 @@ Agentic-Memory/
 ├── frontend/                    # Streamlit UI: app.py, api.py, theme.py, pages/
 ├── scripts/                     # setup_db.py, seed_data.py, debug helpers
 ├── tests/                       # unit/, integration/, e2e/
+├── evals/                       # extraction.py + data/extraction.jsonl (needs OPENROUTER_API_KEY)
 ├── docs/PLANNER.md              # Phase-by-phase feature roadmap
 ├── .env.example                 # Template — copy to .env and fill in
 └── pyproject.toml               # Dependencies + tooling config
