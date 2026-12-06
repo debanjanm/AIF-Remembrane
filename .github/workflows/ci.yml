@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --extra dev --frozen
+      # Unit tests mock OpenRouter, Neo4j and ChromaDB. Tests marked
+      # `integration` or `e2e` need live services and are excluded.
+      - name: Run tests
+        run: uv run pytest -m "not integration and not e2e" -q

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import ANY, MagicMock, patch
 
 from remembrane.config.settings import Settings
 from remembrane.models.memory import Memory, MemoryMetadata, MemoryScope, MemoryType
@@ -37,6 +37,7 @@ def test_initialize_creates_collection(mock_chroma, settings):
     mock_client.get_or_create_collection.assert_called_once_with(
         name="test-col",
         metadata={"hnsw:space": "cosine"},
+        embedding_function=ANY,  # no-op: vectors come from OpenRouter, not Chroma
     )
 
 
