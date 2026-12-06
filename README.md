@@ -1,5 +1,7 @@
 # 🧠 Remembrane
 
+[![CI](https://github.com/debanjanm/Agentic-Memory/actions/workflows/ci.yml/badge.svg)](https://github.com/debanjanm/Agentic-Memory/actions/workflows/ci.yml)
+
 **Production-ready AI agents with scalable long-term memory.**  
 Implements the [Mem0](https://arxiv.org/abs/2504.19413) memory architecture: Extract → Search → Update → Store, with a hybrid ChromaDB + Neo4j backend and an OpenRouter LLM.
 
